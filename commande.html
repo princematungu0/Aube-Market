@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commande - Aube Market</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDummyKey&libraries=places"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="luxury-nav">
+        <div class="nav-container">
+            <div class="logo-section">
+                <div class="logo">
+                    <span class="logo-icon">🛒</span>
+                    <span class="logo-text">Aube Market</span>
+                </div>
+                <span class="logo-tagline">Premium Grocery</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="a-propos.html">À Propos</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="client.html">Espace Client</a></li>
+                <li><a href="commande.html" class="active nav-cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge" id="nav-cart-count">0</span>
+                </a></li>
+            </ul>
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Section Commande -->
+    <section class="order-section">
+        <div class="container">
+            <div class="order-header">
+                <h1>Finaliser votre commande</h1>
+                <p>Vérifiez vos articles et complétez votre commande</p>
+            </div>
+
+            <div class="order-grid">
+                <!-- Panier -->
+                <div class="order-cart">
+                    <h2><i class="fas fa-shopping-cart"></i> Votre Panier</h2>
+                    <div id="order-items" class="order-items-list">
+                        <!-- Chargé dynamiquement -->
+                    </div>
+                    <div class="order-summary">
+                        <div class="summary-row">
+                            <span>Sous-total</span>
+                            <span id="order-subtotal">0 FC</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Livraison</span>
+                            <span id="order-delivery">10 000 FC</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Total</span>
+                            <span id="order-total">0 FC</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulaire de Commande -->
+                <div class="order-form-container">
+                    <h2><i class="fas fa-clipboard-list"></i> Informations de Livraison</h2>
+
+                    <form id="order-form" onsubmit="processOrder(event)">
+                        <!-- Informations Client -->
+                        <div class="form-section">
+                            <h3>Informations Personnelles</h3>
+                            <div class="form-group">
+                                <label>Nom complet *</label>
+                                <input type="text" id="order-name" required placeholder="Votre nom">
+                            </div>
+                            <div class="form-group">
+                                <label>Téléphone *</label>
+                                <input type="tel" id="order-phone" required placeholder="+243 XXX XXX XXX">
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" id="order-email" placeholder="votre@email.com">
+                            </div>
+                        </div>
+
+                        <!-- Type de Livraison -->
+                        <div class="form-section">
+                            <h3>Type de Livraison</h3>
+                            <div class="delivery-options">
+                                <label class="delivery-option-card">
+                                    <input type="radio" name="delivery-type" value="delivery" checked onchange="updateDeliveryType()">
+                                    <div class="option-content">
+                                        <i class="fas fa-truck"></i>
+                                        <div>
+                                            <strong>Livraison à domicile</strong>
+                                            <span>10 000 FC - Livraison en 2h</span>
+                                        </div>
+                                    </div>
+                                </label>
+                                <label class="delivery-option-card">
+                                    <input type="radio" name="delivery-type" value="pickup" onchange="updateDeliveryType()">
+                                    <div class="option-content">
+                                        <i class="fas fa-store"></i>
+                                        <div>
+                                            <strong>Retrait en magasin</strong>
+                                            <span>Gratuit - Disponible maintenant</span>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Géolocalisation -->
+                        <div class="form-section" id="delivery-location-section">
+                            <h3>Adresse de Livraison</h3>
+                            <div class="form-group">
+                                <label>Adresse complète *</label>
+                                <input type="text" id="order-address" required placeholder="Votre adresse complète">
+                            </div>
+                            <div class="form-group">
+                                <label>Quartier *</label>
+                                <input type="text" id="order-quartier" required placeholder="Votre quartier">
+                            </div>
+                            <div class="form-group">
+                                <button type="button" class="btn-luxury btn-outline" onclick="getCurrentLocation()">
+                                    <i class="fas fa-map-marker-alt"></i> Utiliser ma position
+                                </button>
+                            </div>
+                            <div id="map-container" style="display: none;">
+                                <div id="map" style="height: 300px; border-radius: 12px; margin-top: 16px;"></div>
+                                <p class="map-note">Votre position a été détectée</p>
+                            </div>
+                        </div>
+
+                        <!-- Méthode de Paiement -->
+                        <div class="form-section">
+                            <h3>Méthode de Paiement</h3>
+                            <div class="payment-options">
+                                <label class="payment-option-card">
+                                    <input type="radio" name="payment-method" value="orange" checked>
+                                    <div class="option-content">
+                                        <i class="fas fa-mobile-alt"></i>
+                                        <strong>Orange Money</strong>
+                                        <span>+243 852 669 316</span>
+                                    </div>
+                                </label>
+                                <label class="payment-option-card">
+                                    <input type="radio" name="payment-method" value="bank">
+                                    <div class="option-content">
+                                        <i class="fas fa-university"></i>
+                                        <strong>Virement Bancaire</strong>
+                                        <span>Transfert sécurisé</span>
+                                    </div>
+                                </label>
+                                <label class="payment-option-card">
+                                    <input type="radio" name="payment-method" value="card">
+                                    <div class="option-content">
+                                        <i class="fas fa-credit-card"></i>
+                                        <strong>Carte Bancaire</strong>
+                                        <span>Visa, Mastercard</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Notes -->
+                        <div class="form-section">
+                            <div class="form-group">
+                                <label>Notes pour le livreur (optionnel)</label>
+                                <textarea id="order-notes" rows="3" placeholder="Instructions spéciales..."></textarea>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-luxury btn-primary btn-large">
+                            <i class="fas fa-check"></i> Confirmer la commande
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="luxury-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Aube Market</h3>
+                    <p>Votre marché premium en ligne. Excellence et qualité depuis 2024.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="a-propos.html">À Propos</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="client.html">Espace Client</a></li>
+                        <li><a href="commande.html">Commandes</a></li>
+                        <li><a href="contact.html">Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +243 852 669 316</li>
+                        <li><i class="fas fa-envelope"></i> princematungu0@gmail.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Arrêt Sakombi, Q/ Congo, Ngaliema</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Aube Market. Tous droits réservés. | Responsable: Prince Matungu</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="product_images.js"></script>
+    <script src="app.js"></script>
+    <script src="api.js"></script>
+    <script>
+        let map;
+        let marker;
+        let userLocation = null;
+
+        function loadOrderItems() {
+            console.log('🔄 Chargement du panier...');
+            
+            // Recharger le panier depuis localStorage
+            let cart = [];
+            try {
+                const cartData = localStorage.getItem('cart');
+                if (cartData) {
+                    cart = JSON.parse(cartData);
+                    console.log('📦 Panier trouvé:', cart.length, 'articles');
+                } else {
+                    console.log('⚠️ Aucun panier dans localStorage');
+                }
+            } catch (e) {
+                console.error('❌ Erreur lors du chargement du panier:', e);
+                cart = [];
+            }
+
+            const itemsContainer = document.getElementById('order-items');
+            const subtotalEl = document.getElementById('order-subtotal');
+            const totalEl = document.getElementById('order-total');
+            const deliveryCostEl = document.getElementById('order-delivery');
+
+            if (!itemsContainer) {
+                console.error('❌ Élément order-items non trouvé dans le DOM');
+                return;
+            }
+
+            if (cart.length === 0) {
+                console.log('🛒 Panier vide');
+                itemsContainer.innerHTML = `
+                    <div class="empty-cart" style="text-align: center; padding: 60px 20px; color: var(--gray-600);">
+                        <i class="fas fa-shopping-cart" style="font-size: 64px; color: var(--gray-400); margin-bottom: 20px; display: block;"></i>
+                        <p style="margin-bottom: 20px; font-size: 16px;">Votre panier est vide</p>
+                        <a href="index.html#produits" class="btn-luxury btn-primary" style="display: inline-block; padding: 12px 24px; text-decoration: none;">Continuer les achats</a>
+                    </div>
+                `;
+                if (subtotalEl) subtotalEl.textContent = '0 FC';
+                if (totalEl) totalEl.textContent = '10 000 FC';
+                if (deliveryCostEl) deliveryCostEl.textContent = '10 000 FC';
+                return;
+            }
+
+            // Calculer les totaux avec vérifications
+            const subtotal = cart.reduce((sum, item) => {
+                const price = parseFloat(item.price) || 0;
+                const quantity = parseInt(item.quantity) || 1;
+                const itemTotal = price * quantity;
+                console.log(`  - ${item.name}: ${price} FC × ${quantity} = ${itemTotal} FC`);
+                return sum + itemTotal;
+            }, 0);
+            
+            const deliveryCost = 10000;
+            const total = subtotal + deliveryCost;
+
+            console.log(`💰 Sous-total: ${subtotal.toLocaleString()} FC`);
+            console.log(`🚚 Livraison: ${deliveryCost.toLocaleString()} FC`);
+            console.log(`💵 Total: ${total.toLocaleString()} FC`);
+
+            // Afficher les articles
+            itemsContainer.innerHTML = cart.map((item, index) => {
+                const price = parseFloat(item.price) || 0;
+                const quantity = parseInt(item.quantity) || 1;
+                const itemTotal = price * quantity;
+                const unit = item.unit || '';
+                
+                // Obtenir l'image du produit
+                let imageUrl = item.imageUrl;
+                if (!imageUrl && typeof window !== 'undefined' && window.ProductImages) {
+                    try {
+                        imageUrl = window.ProductImages.getImageUrlSync(item.id, item.name, item.category || '');
+                    } catch (e) {
+                        console.warn('Erreur image pour', item.name, e);
+                    }
+                }
+                if (!imageUrl) {
+                    imageUrl = `https://source.unsplash.com/800x800/?${encodeURIComponent(item.name || 'product')}`;
+                }
+                
+                const imageContent = imageUrl 
+                    ? `<img src="${imageUrl}" alt="${item.name}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="width: 100%; height: 100%; object-fit: cover;" />`
+                    : '';
+                const fallbackIcon = `<div style="display: ${imageUrl ? 'none' : 'flex'}; align-items: center; justify-content: center; font-size: 32px; width: 100%; height: 100%; background: var(--cream); border-radius: 12px;">${item.icon || '📦'}</div>`;
+                
+                return `
+                    <div class="order-item" data-item-id="${item.id}">
+                        <div class="order-item-image">
+                            ${imageContent}
+                            ${fallbackIcon}
+                        </div>
+                        <div class="order-item-info">
+                            <div class="order-item-name">${item.name || 'Produit'}</div>
+                            <div class="order-item-details">
+                                <span class="order-item-unit">${price.toLocaleString()} FC × ${quantity}${unit ? ' ' + unit : ''}</span>
+                                <span class="order-item-total">${itemTotal.toLocaleString()} FC</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Mettre à jour les totaux
+            if (subtotalEl) {
+                subtotalEl.textContent = subtotal.toLocaleString() + ' FC';
+            } else {
+                console.warn('⚠️ Élément order-subtotal non trouvé');
+            }
+            
+            if (totalEl) {
+                totalEl.textContent = total.toLocaleString() + ' FC';
+            } else {
+                console.warn('⚠️ Élément order-total non trouvé');
+            }
+            
+            if (deliveryCostEl) {
+                const deliveryType = document.querySelector('input[name="delivery-type"]:checked');
+                if (deliveryType && deliveryType.value === 'pickup') {
+                    deliveryCostEl.textContent = 'Gratuit';
+                } else {
+                    deliveryCostEl.textContent = '10 000 FC';
+                }
+            }
+            
+            console.log('✅ Panier affiché avec succès:', cart.length, 'articles');
+        }
+
+        function updateDeliveryType() {
+            const deliveryTypeInput = document.querySelector('input[name="delivery-type"]:checked');
+            if (!deliveryTypeInput) return;
+            
+            const deliveryType = deliveryTypeInput.value;
+            const locationSection = document.getElementById('delivery-location-section');
+            const deliveryCost = document.getElementById('order-delivery');
+            const totalEl = document.getElementById('order-total');
+            
+            if (!locationSection || !deliveryCost || !totalEl) return;
+            
+            // Recharger le panier
+            let cart = [];
+            try {
+                const cartData = localStorage.getItem('cart');
+                if (cartData) {
+                    cart = JSON.parse(cartData);
+                }
+            } catch (e) {
+                console.error('Erreur:', e);
+                cart = [];
+            }
+            
+            const subtotal = cart.reduce((sum, item) => {
+                const price = item.price || 0;
+                const quantity = item.quantity || 1;
+                return sum + (price * quantity);
+            }, 0);
+            
+            if (deliveryType === 'pickup') {
+                locationSection.style.display = 'none';
+                deliveryCost.textContent = 'Gratuit';
+                totalEl.textContent = subtotal.toLocaleString() + ' FC';
+            } else {
+                locationSection.style.display = 'block';
+                deliveryCost.textContent = '10 000 FC';
+                totalEl.textContent = (subtotal + 10000).toLocaleString() + ' FC';
+            }
+        }
+
+        function getCurrentLocation() {
+            if (!navigator.geolocation) {
+                alert('La géolocalisation n\'est pas supportée par votre navigateur');
+                return;
+            }
+
+            const btn = event.target.closest('button');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Localisation...';
+            btn.disabled = true;
+
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    userLocation = {
+                        latitude: position.coords.latitude,
+                        longitude: position.coords.longitude
+                    };
+
+                    // Afficher la carte
+                    const mapContainer = document.getElementById('map-container');
+                    mapContainer.style.display = 'block';
+
+                    // Initialiser Google Maps
+                    if (typeof google !== 'undefined') {
+                        const mapDiv = document.getElementById('map');
+                        map = new google.maps.Map(mapDiv, {
+                            center: { lat: userLocation.latitude, lng: userLocation.longitude },
+                            zoom: 15
+                        });
+
+                        marker = new google.maps.Marker({
+                            position: { lat: userLocation.latitude, lng: userLocation.longitude },
+                            map: map,
+                            title: 'Votre position'
+                        });
+
+                        // Récupérer l'adresse
+                        const geocoder = new google.maps.Geocoder();
+                        geocoder.geocode({ location: { lat: userLocation.latitude, lng: userLocation.longitude } }, (results, status) => {
+                            if (status === 'OK' && results[0]) {
+                                document.getElementById('order-address').value = results[0].formatted_address;
+                            }
+                        });
+                    }
+
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                    alert('Position détectée avec succès!');
+                },
+                (error) => {
+                    alert('Erreur de géolocalisation: ' + error.message);
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                }
+            );
+        }
+
+        async function processOrder(e) {
+            e.preventDefault();
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            
+            if (cart.length === 0) {
+                alert('Votre panier est vide!');
+                return;
+            }
+
+            const formData = new FormData(e.target);
+            const orderData = {
+                name: document.getElementById('order-name').value,
+                phone: document.getElementById('order-phone').value,
+                email: document.getElementById('order-email').value,
+                deliveryType: document.querySelector('input[name="delivery-type"]:checked').value,
+                address: document.getElementById('order-address').value,
+                quartier: document.getElementById('order-quartier').value,
+                paymentMethod: document.querySelector('input[name="payment-method"]:checked').value,
+                notes: document.getElementById('order-notes').value,
+                items: cart,
+                location: userLocation,
+                subtotal: cart.reduce((sum, item) => sum + (item.price * item.quantity), 0),
+                deliveryCost: document.querySelector('input[name="delivery-type"]:checked').value === 'delivery' ? 10000 : 0,
+                total: cart.reduce((sum, item) => sum + (item.price * item.quantity), 0) + 
+                       (document.querySelector('input[name="delivery-type"]:checked').value === 'delivery' ? 10000 : 0)
+            };
+
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Traitement...';
+            btn.disabled = true;
+
+            try {
+                const result = await window.AubeMarket.API.createOrder(orderData);
+                
+                if (result.success) {
+                    // Vider le panier
+                    localStorage.removeItem('cart');
+                    
+                    // Rediriger vers une page de confirmation
+                    alert(`Commande confirmée! Numéro: ${result.data.id}\nVous recevrez un SMS de confirmation.`);
+                    window.location.href = 'index.html';
+                }
+            } catch (error) {
+                alert('Erreur lors de la commande: ' + error.message);
+            } finally {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        }
+
+        function toggleMobileMenu() {
+            document.querySelector('.nav-menu').classList.toggle('active');
+        }
+
+        function updateNavCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const countElement = document.getElementById('nav-cart-count');
+            if (countElement) countElement.textContent = totalItems;
+        }
+
+        // Fonction pour rafraîchir le panier
+        function refreshCart() {
+            loadOrderItems();
+            updateNavCartCount();
+            updateDeliveryType();
+        }
+
+        // Écouter les changements du localStorage (si le panier change depuis une autre page)
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'cart') {
+                refreshCart();
+            }
+        });
+
+        // Fonction d'initialisation
+        function initOrderPage() {
+            console.log('🚀 Initialisation de la page commande...');
+            
+            // Vérifier que les éléments existent
+            const itemsContainer = document.getElementById('order-items');
+            const subtotalEl = document.getElementById('order-subtotal');
+            const totalEl = document.getElementById('order-total');
+            
+            if (!itemsContainer) {
+                console.error('❌ Élément order-items non trouvé, réessai dans 500ms...');
+                setTimeout(initOrderPage, 500);
+                return;
+            }
+            
+            console.log('✅ Éléments DOM trouvés');
+            refreshCart();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('📄 DOM chargé');
+            // Attendre que tous les scripts soient chargés
+            setTimeout(() => {
+                initOrderPage();
+            }, 200);
+            
+            // Rafraîchir périodiquement pour s'assurer que le panier est à jour
+            setInterval(() => {
+                if (document.getElementById('order-items')) {
+                    refreshCart();
+                }
+            }, 3000);
+        });
+        
+        // Également essayer au chargement de la fenêtre
+        window.addEventListener('load', () => {
+            console.log('🪟 Fenêtre chargée');
+            setTimeout(initOrderPage, 100);
+        });
+    </script>
+    <style>
+        .order-section {
+            padding: 120px 0 100px;
+            background: var(--cream);
+        }
+
+        .order-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .order-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            color: var(--primary-green);
+            margin-bottom: 16px;
+        }
+
+        .order-header p {
+            font-size: 18px;
+            color: var(--gray-600);
+        }
+
+        .order-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 40px;
+        }
+
+        .order-cart {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 100px;
+            max-height: calc(100vh - 120px);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .order-form-container {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .order-cart h2,
+        .order-form-container h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: var(--primary-green);
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .order-items-list {
+            max-height: 500px;
+            overflow-y: auto;
+            margin-bottom: 30px;
+            padding-right: 8px;
+        }
+
+        .order-items-list::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .order-items-list::-webkit-scrollbar-track {
+            background: var(--cream);
+            border-radius: 10px;
+        }
+
+        .order-items-list::-webkit-scrollbar-thumb {
+            background: var(--primary-green);
+            border-radius: 10px;
+        }
+
+        .order-items-list::-webkit-scrollbar-thumb:hover {
+            background: var(--dark-green);
+        }
+
+        .order-item {
+            display: flex;
+            gap: 16px;
+            padding: 16px;
+            border-bottom: 1px solid var(--gray-200);
+            background: var(--white);
+            border-radius: 12px;
+            margin-bottom: 12px;
+            transition: all 0.2s;
+        }
+
+        .order-item:hover {
+            background: var(--cream);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .order-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .order-item-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 12px;
+            overflow: hidden;
+            flex-shrink: 0;
+            background: var(--cream);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .order-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .order-item-info {
+            flex: 1;
+        }
+
+        .order-item-name {
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 8px;
+            font-size: 15px;
+            line-height: 1.4;
+        }
+
+        .order-item-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            color: var(--gray-600);
+            margin-top: 8px;
+        }
+
+        .order-item-unit {
+            font-size: 13px;
+            color: var(--gray-500);
+        }
+
+        .order-item-total {
+            font-weight: 700;
+            color: var(--primary-green);
+            font-size: 16px;
+        }
+
+        .order-summary {
+            border-top: 2px solid var(--gray-200);
+            padding-top: 20px;
+            margin-top: auto;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+
+        .summary-row.total {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary-green);
+            padding-top: 12px;
+            border-top: 2px solid var(--gray-200);
+        }
+
+        .form-section {
+            margin-bottom: 40px;
+        }
+
+        .form-section h3 {
+            font-size: 20px;
+            color: var(--primary-green);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .delivery-options,
+        .payment-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .delivery-option-card,
+        .payment-option-card {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            border: 2px solid var(--gray-200);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .delivery-option-card:hover,
+        .payment-option-card:hover {
+            border-color: var(--primary-green);
+            background: var(--cream);
+        }
+
+        .delivery-option-card input:checked + .option-content,
+        .payment-option-card input:checked + .option-content {
+            color: var(--primary-green);
+        }
+
+        .delivery-option-card input,
+        .payment-option-card input {
+            margin-right: 16px;
+        }
+
+        .option-content {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex: 1;
+        }
+
+        .option-content i {
+            font-size: 24px;
+            color: var(--primary-gold);
+        }
+
+        .option-content strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .option-content span {
+            font-size: 13px;
+            color: var(--gray-600);
+        }
+
+        .btn-large {
+            width: 100%;
+            padding: 18px;
+            font-size: 18px;
+        }
+
+        .map-note {
+            font-size: 13px;
+            color: var(--gray-600);
+            margin-top: 8px;
+            font-style: italic;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-cart i {
+            font-size: 64px;
+            color: var(--gray-400);
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 968px) {
+            .order-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+</html>
+

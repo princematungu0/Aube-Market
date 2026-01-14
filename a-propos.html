@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>À Propos - Aube Market</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="luxury-nav">
+        <div class="nav-container">
+            <div class="logo-section">
+                <div class="logo">
+                    <span class="logo-icon">🛒</span>
+                    <span class="logo-text">Aube Market</span>
+                </div>
+                <span class="logo-tagline">Premium Grocery</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="a-propos.html" class="active">À Propos</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="client.html">Espace Client</a></li>
+                <li><a href="commande.html" class="nav-cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge" id="nav-cart-count">0</span>
+                </a></li>
+            </ul>
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="page-hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">À Propos de Nous</h1>
+            <p class="hero-subtitle">Excellence et qualité depuis 2024</p>
+        </div>
+    </section>
+
+    <!-- Section Introduction -->
+    <section class="about-intro">
+        <div class="container">
+            <div class="intro-content">
+                <h2>Notre Histoire</h2>
+                <p>Aube Market est né d'une passion pour l'excellence alimentaire et le désir de rendre les produits premium accessibles à tous. Fondé en 2024 par Prince Matungu, notre marché en ligne révolutionne la façon dont vous faites vos courses.</p>
+                <p>Nous sélectionnons rigoureusement chaque produit pour garantir fraîcheur, qualité et authenticité. Notre engagement est de vous offrir une expérience d'achat exceptionnelle, de la commande à la livraison.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Produits par Catégorie -->
+    <section class="products-by-category">
+        <div class="container">
+            <div class="section-header-luxury">
+                <h2>Notre Catalogue Complet</h2>
+                <p>Découvrez tous nos produits organisés par catégorie</p>
+            </div>
+
+            <!-- Fruits -->
+            <div class="category-section">
+                <h3 class="category-title">
+                    <span class="category-icon">🍎</span>
+                    Fruits (8 produits)
+                </h3>
+                <div class="products-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Produit</th>
+                                <th>Unité</th>
+                                <th>Prix (FC)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fruits-table">
+                            <!-- Chargé dynamiquement -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Légumes -->
+            <div class="category-section">
+                <h3 class="category-title">
+                    <span class="category-icon">🥕</span>
+                    Légumes (8 produits)
+                </h3>
+                <div class="products-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Produit</th>
+                                <th>Unité</th>
+                                <th>Prix (FC)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="legumes-table">
+                            <!-- Chargé dynamiquement -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Viandes -->
+            <div class="category-section">
+                <h3 class="category-title">
+                    <span class="category-icon">🥩</span>
+                    Viandes (4 produits)
+                </h3>
+                <div class="products-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Produit</th>
+                                <th>Unité</th>
+                                <th>Prix (FC)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="viandes-table">
+                            <!-- Chargé dynamiquement -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Poissons -->
+            <div class="category-section">
+                <h3 class="category-title">
+                    <span class="category-icon">🐟</span>
+                    Poissons (2 produits)
+                </h3>
+                <div class="products-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Produit</th>
+                                <th>Unité</th>
+                                <th>Prix (FC)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="poissons-table">
+                            <!-- Chargé dynamiquement -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Produits Laitiers -->
+            <div class="category-section">
+                <h3 class="category-title">
+                    <span class="category-icon">🥛</span>
+                    Produits Laitiers (4 produits)
+                </h3>
+                <div class="products-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Produit</th>
+                                <th>Unité</th>
+                                <th>Prix (FC)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="laitiers-table">
+                            <!-- Chargé dynamiquement -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Boulangerie -->
+            <div class="category-section">
+                <h3 class="category-title">
+                    <span class="category-icon">🍞</span>
+                    Boulangerie (3 produits)
+                </h3>
+                <div class="products-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Produit</th>
+                                <th>Unité</th>
+                                <th>Prix (FC)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="boulangerie-table">
+                            <!-- Chargé dynamiquement -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Boissons -->
+            <div class="category-section">
+                <h3 class="category-title">
+                    <span class="category-icon">🥤</span>
+                    Boissons (4 produits)
+                </h3>
+                <div class="products-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Produit</th>
+                                <th>Unité</th>
+                                <th>Prix (FC)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="boissons-table">
+                            <!-- Chargé dynamiquement -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Épicerie -->
+            <div class="category-section">
+                <h3 class="category-title">
+                    <span class="category-icon">🛒</span>
+                    Épicerie (7 produits)
+                </h3>
+                <div class="products-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Produit</th>
+                                <th>Unité</th>
+                                <th>Prix (FC)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="epicerie-table">
+                            <!-- Chargé dynamiquement -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Surgelés -->
+            <div class="category-section">
+                <h3 class="category-title">
+                    <span class="category-icon">❄️</span>
+                    Surgelés (2 produits)
+                </h3>
+                <div class="products-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Produit</th>
+                                <th>Unité</th>
+                                <th>Prix (FC)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="surgeles-table">
+                            <!-- Chargé dynamiquement -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Hygiène -->
+            <div class="category-section">
+                <h3 class="category-title">
+                    <span class="category-icon">🧴</span>
+                    Hygiène (3 produits)
+                </h3>
+                <div class="products-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Produit</th>
+                                <th>Unité</th>
+                                <th>Prix (FC)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="hygiene-table">
+                            <!-- Chargé dynamiquement -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Entretien -->
+            <div class="category-section">
+                <h3 class="category-title">
+                    <span class="category-icon">🧹</span>
+                    Entretien (2 produits)
+                </h3>
+                <div class="products-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Produit</th>
+                                <th>Unité</th>
+                                <th>Prix (FC)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="entretien-table">
+                            <!-- Chargé dynamiquement -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="luxury-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Aube Market</h3>
+                    <p>Votre marché premium en ligne. Excellence et qualité depuis 2024.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="a-propos.html">À Propos</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="client.html">Espace Client</a></li>
+                        <li><a href="commande.html">Commandes</a></li>
+                        <li><a href="contact.html">Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +243 852 669 316</li>
+                        <li><i class="fas fa-envelope"></i> princematungu0@gmail.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Arrêt Sakombi, Q/ Congo, Ngaliema</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Aube Market. Tous droits réservés. | Responsable: Prince Matungu</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="product_images.js"></script>
+    <script src="app.js"></script>
+    <script>
+        // Charger les produits par catégorie dans les tableaux
+        function loadProductsByCategory() {
+            const categories = {
+                'fruits': 'fruits-table',
+                'legumes': 'legumes-table',
+                'viandes': 'viandes-table',
+                'poissons': 'poissons-table',
+                'laitiers': 'laitiers-table',
+                'boulangerie': 'boulangerie-table',
+                'boissons': 'boissons-table',
+                'epicerie': 'epicerie-table',
+                'surgeles': 'surgeles-table',
+                'hygiene': 'hygiene-table',
+                'entretien': 'entretien-table'
+            };
+
+            Object.keys(categories).forEach(category => {
+                const tableBody = document.getElementById(categories[category]);
+                if (!tableBody) return;
+
+                const categoryProducts = window.AubeMarket.products.filter(p => p.category === category);
+                
+                tableBody.innerHTML = categoryProducts.map(product => `
+                    <tr>
+                        <td>${product.name}</td>
+                        <td>${product.unit}</td>
+                        <td class="price-cell">${product.price.toLocaleString()} FC</td>
+                    </tr>
+                `).join('');
+            });
+        }
+
+        function toggleMobileMenu() {
+            document.querySelector('.nav-menu').classList.toggle('active');
+        }
+
+        function updateNavCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const countElement = document.getElementById('nav-cart-count');
+            if (countElement) countElement.textContent = totalItems;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadProductsByCategory();
+            updateNavCartCount();
+        });
+    </script>
+    <style>
+        .page-hero {
+            height: 60vh;
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--dark-green) 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            margin-top: 80px;
+        }
+
+        .about-intro {
+            padding: 80px 0;
+            background: var(--white);
+        }
+
+        .intro-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .intro-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: var(--primary-green);
+            margin-bottom: 30px;
+        }
+
+        .intro-content p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: var(--gray-600);
+            margin-bottom: 20px;
+        }
+
+        .products-by-category {
+            padding: 80px 0;
+            background: var(--cream);
+        }
+
+        .category-section {
+            margin-bottom: 60px;
+            background: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .category-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: var(--primary-green);
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .category-icon {
+            font-size: 32px;
+        }
+
+        .products-table {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: var(--primary-green);
+            color: var(--white);
+        }
+
+        th, td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        th {
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            color: var(--gray-800);
+        }
+
+        .price-cell {
+            font-weight: 700;
+            color: var(--primary-green);
+            font-family: 'Playfair Display', serif;
+        }
+
+        tbody tr:hover {
+            background: var(--cream);
+        }
+    </style>
+</body>
+</html>
+
