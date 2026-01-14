@@ -1,0 +1,53 @@
+========================================
+  GUIDE DE LANCEMENT - AUBE MARKET
+========================================
+
+METHODE 1: Double-cliquez sur LANCER_WEB.bat
+   - C'est la méthode la plus simple
+   - Le script cherchera Flutter automatiquement
+   - L'application s'ouvrira dans Chrome
+
+METHODE 2: Utilisez PowerShell
+   - Clic droit sur run_web.ps1
+   - Sélectionnez "Exécuter avec PowerShell"
+
+METHODE 3: Ligne de commande
+   - Ouvrez un terminal dans ce dossier
+   - Tapez: flutter run -d chrome
+
+========================================
+  SI FLUTTER N'EST PAS TROUVE
+========================================
+
+1. Vérifiez que Flutter est installé:
+   - Ouvrez un nouveau terminal
+   - Tapez: flutter --version
+   - Si ça ne fonctionne pas, Flutter n'est pas dans le PATH
+
+2. Ajoutez Flutter au PATH:
+   - Trouvez où Flutter est installé (généralement C:\src\flutter)
+   - Ajoutez C:\src\flutter\bin au PATH système
+   - Redémarrez votre terminal
+
+3. Ou installez Flutter:
+   - Ouvrez PowerShell en administrateur
+   - Tapez: winget install --id=Google.Flutter -e
+
+========================================
+  URL DE L'APPLICATION
+========================================
+
+Une fois lancée, l'application sera accessible sur:
+   http://localhost:8080
+
+========================================
+  ARRETER L'APPLICATION
+========================================
+
+Appuyez sur Ctrl+C dans le terminal
+
+========================================
+
+
+
+
